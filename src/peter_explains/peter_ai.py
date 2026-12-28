@@ -1,136 +1,101 @@
-from google import genai
-from google.genai import types
+from openai import AsyncOpenAI
+from openai.types.chat import ChatCompletion
 
-from . import __model__
+from . import __models__
 from .api_key import OpenRouterApiKey
 from .prompts import PromptType
 from .schema import CommandExplanation, CommandExplanationWithArguments
 
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+
+
+class OpenRouterError(Exception):
+    """OpenRouter answered with HTTP 200, but the reply holds no usable explanation."""
+
+
+def _get_reply_text(completion: ChatCompletion) -> str:
+    """
+    Get the model's reply, raising if the request failed after it was accepted.
+
+    OpenRouter sends the 200 status before the model answers, so a later failure is
+    reported in the body: at the top level without `choices`, or on the choice next
+    to partial content. The SDK raises for neither.
+    https://openrouter.ai/docs/api/reference/errors-and-debugging
+
+    Args:
+        completion (ChatCompletion): The reply to check.
+
+    Returns:
+        str: The text of the reply.
+
+    Raises:
+        OpenRouterError: If the reply holds an error or no text.
+    """
+    choice = completion.choices[0] if completion.choices else None
+    # `error` is an OpenRouter extension, so the SDK types do not declare it.
+    error = getattr(completion, "error", None) or getattr(choice, "error", None)
+    if error:
+        raise OpenRouterError(f"OpenRouter error: {error}")
+    if choice is None or not choice.message.content:
+        raise OpenRouterError("OpenRouter sent back an empty reply")
+    return choice.message.content
+
 
 class PeterAi:
     """
-    This class provides methods to explain Linux commands using the Google Generative AI model.
+    This class provides methods to explain Linux commands using models served by OpenRouter.
     """
 
     def __init__(self):
         """
-        Initialize the PeterAi class with the specified model.
+        Initialize the OpenRouter client with the stored API key.
 
         Returns:
         - None
         """
-        api_key = OpenRouterApiKey().get()
-        self.safety_settings = [
-            {
-                "category": "HARM_CATEGORY_DANGEROUS",
-                "threshold": "BLOCK_NONE",
-            },
-            {
-                "category": "HARM_CATEGORY_HARASSMENT",
-                "threshold": "BLOCK_NONE",
-            },
-            {
-                "category": "HARM_CATEGORY_HATE_SPEECH",
-                "threshold": "BLOCK_NONE",
-            },
-            {
-                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-                "threshold": "BLOCK_NONE",
-            },
-            {
-                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
-                "threshold": "BLOCK_NONE",
-            },
-            {
-                "category": "HARM_CATEGORY_SEXUAL",
-                "threshold": "BLOCK_NONE",
-            },
-            # TODO: Uncomment the following lines to enable additional safety settings
-            # {
-            #     "category": "HARM_CATEGORY_DEROGATORY",
-            #     "threshold": "BLOCK_NONE",
-            # },
-            # {
-            #     "category": "HARM_CATEGORY_MEDICAL",
-            #     "threshold": "BLOCK_NONE",
-            # },
-            # {
-            #     "category": "HARM_CATEGORY_VIOLENCE",
-            #     "threshold": "BLOCK_NONE",
-            # },
-            # {
-            #     "category": "HARM_CATEGORY_TOXICITY",
-            #     "threshold": "BLOCK_NONE",
-            # },
-        ]
-        self.client = genai.Client(api_key=api_key)
-        self.config = types.GenerateContentConfig(
-            safety_settings=[
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_HARASSMENT,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-                types.SafetySetting(
-                    category=types.HarmCategory.HARM_CATEGORY_CIVIC_INTEGRITY,
-                    threshold=types.HarmBlockThreshold.BLOCK_NONE,
-                ),
-            ]
+        self.client = AsyncOpenAI(
+            base_url=OPENROUTER_BASE_URL,
+            api_key=OpenRouterApiKey().get(),
+            # OpenRouter already falls back between models within one request, and
+            # each failed attempt counts towards the free tier's daily limit.
+            max_retries=0,
         )
 
     async def explain_command(
         self, command: str
     ) -> CommandExplanation | CommandExplanationWithArguments:
         """
-        Explain a Linux command in a JSON format suitable for use in a command-line tool.
-
-        This function uses the Google Generative AI model to explain a Linux command in a JSON format suitable for use in a command-line tool. It takes a Linux command as input and returns a JSON object with the following keys:
-        > command_name: The name of the Linux command
-        > purpose: A short, funny explanation of its purpose in Peter Griffin's voice.
-        > syntax: Basic command structure with optional placeholders for arguments (e.g., "command_name [options] <file_or_directory>")
-        > options: A few common options. Provide brief, humorous explanations for each.
-        > examples: 2-3 examples demonstrating the command's usage. Keep it simple and funny!
+        Explain a Linux command in Peter Griffin's voice.
 
         Args:
             command (str): The Linux command to explain.
 
         Returns:
-            CommandExplanation | CommandExplanationWithArguments: The explanation of the Linux command.
-        """
+            CommandExplanation | CommandExplanationWithArguments: A breakdown of each part if
+                the command has arguments, otherwise its syntax, common options and examples.
 
+        Raises:
+            OpenRouterError: If OpenRouter reports an error inside a successful reply.
+        """
+        if " " in command:  # Check if command includes arguments
+            prompt_type = PromptType.WITH_ARGUMENTS
+            explanation_type = CommandExplanationWithArguments
+        else:
+            prompt_type = PromptType.WITHOUT_ARGUMENTS
+            explanation_type = CommandExplanation
+
+        first_model, *fallback_models = __models__
         try:
-            if " " in command:  # Check if command includes arguments
-                prompt = PromptType.WITH_ARGUMENTS.format(command=command)
-                response = await self.client.aio.models.generate_content(
-                    model=__model__,
-                    contents=prompt,
-                    config=self.config,
-                )
-                result = CommandExplanationWithArguments.from_response(response.text)
-            else:
-                prompt = PromptType.WITHOUT_ARGUMENTS.format(command=command)
-                response = await self.client.aio.models.generate_content(
-                    model=__model__,
-                    contents=prompt,
-                    config=self.config,
-                )
-                result = CommandExplanation.from_response(response.text)
-            return result
+            completion = await self.client.chat.completions.create(
+                model=first_model,
+                messages=[
+                    {"role": "user", "content": prompt_type.format(command=command)}
+                ],
+                response_format=explanation_type.RESPONSE_FORMAT,
+                # https://openrouter.ai/docs/guides/routing/model-fallbacks
+                extra_body={"models": fallback_models},
+            )
+            return explanation_type.from_response(_get_reply_text(completion))
         finally:
             # Properly close the client to prevent event loop errors on Python 3.10
-            await self.client.aio.aclose()
+            await self.client.close()

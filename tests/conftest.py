@@ -1,7 +1,9 @@
 import json
+from types import SimpleNamespace
 from typing import ClassVar
 
 import pytest
+from openai.types.chat import ChatCompletion
 
 from peter_explains import peter_ai
 
@@ -28,45 +30,59 @@ WITH_ARGUMENTS_RESPONSE = json.dumps(
 )
 
 
-class FakeResponse:
-    def __init__(self, text: str):
-        self.text = text
+def completion_body(text: str | None) -> dict:
+    """The JSON body of a successful OpenRouter reply."""
+    return {
+        "choices": [
+            {
+                "index": 0,
+                "finish_reason": "stop",
+                "message": {"role": "assistant", "content": text},
+            }
+        ]
+    }
 
 
-class FakeModels:
-    async def generate_content(self, *, model, contents, config):
-        FakeGenaiClient.calls.append({"model": model, "contents": contents})
-        # "breakdown" appears only in the WITH_ARGUMENTS template, so the
-        # canned response matches whichever prompt explain_command picked.
-        if "breakdown" in contents:
-            return FakeResponse(WITH_ARGUMENTS_RESPONSE)
-        return FakeResponse(WITHOUT_ARGUMENTS_RESPONSE)
+class FakeCompletions:
+    async def create(self, **request) -> ChatCompletion:
+        FakeOpenRouterClient.calls.append(request)
+        body = FakeOpenRouterClient.reply_body
+        if body is None:
+            # "breakdown" appears only in the WITH_ARGUMENTS template, so the
+            # canned response matches whichever prompt explain_command picked.
+            has_arguments = "breakdown" in request["messages"][0]["content"]
+            body = completion_body(
+                WITH_ARGUMENTS_RESPONSE if has_arguments else WITHOUT_ARGUMENTS_RESPONSE
+            )
+        # The SDK builds replies this way too: without validation, so a body with
+        # no `choices` gives None instead of raising.
+        return ChatCompletion.construct(**body)
 
 
-class FakeAio:
-    def __init__(self):
-        self.models = FakeModels()
-
-    async def aclose(self):
-        FakeGenaiClient.closed += 1
-
-
-class FakeGenaiClient:
-    """Stand-in for genai.Client that records calls instead of hitting the network."""
+class FakeOpenRouterClient:
+    """Stand-in for AsyncOpenAI that records calls instead of hitting the network."""
 
     # Class-level so assertions can read them without threading the instance
     # out of the code under test.
+    options: ClassVar[dict] = {}
     calls: ClassVar[list[dict]] = []
     closed: ClassVar[int] = 0
+    # Set by a test to replace the canned reply.
+    reply_body: ClassVar[dict | None] = None
 
-    def __init__(self, *, api_key: str):
-        self.api_key = api_key
-        self.aio = FakeAio()
+    def __init__(self, **options):
+        FakeOpenRouterClient.options = options
+        self.chat = SimpleNamespace(completions=FakeCompletions())
+
+    async def close(self):
+        FakeOpenRouterClient.closed += 1
 
     @classmethod
     def reset(cls):
+        cls.options = {}
         cls.calls = []
         cls.closed = 0
+        cls.reply_body = None
 
 
 @pytest.fixture(autouse=True)
@@ -83,13 +99,13 @@ def isolated_app_dir(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def fake_genai(request, monkeypatch):
+def fake_openrouter(request, monkeypatch):
     """
-    Replace the Gemini client so the suite needs no API key and no network.
+    Replace the OpenRouter client so the suite needs no API key and no network.
 
     Tests marked `live` deliberately talk to the real API and are left alone.
     """
-    FakeGenaiClient.reset()
+    FakeOpenRouterClient.reset()
     if request.node.get_closest_marker("live") is None:
-        monkeypatch.setattr(peter_ai.genai, "Client", FakeGenaiClient)
-    return FakeGenaiClient
+        monkeypatch.setattr(peter_ai, "AsyncOpenAI", FakeOpenRouterClient)
+    return FakeOpenRouterClient
