@@ -10,7 +10,17 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 
 class OpenRouterError(Exception):
-    """OpenRouter answered with HTTP 200, but the reply holds no usable explanation."""
+    """
+    OpenRouter answered with HTTP 200, but the reply holds no usable explanation.
+
+    Attributes:
+        status_code (int | None): The status OpenRouter reported in the reply's body, if
+            any. Named as on the SDK's `APIStatusError`, so callers can treat both alike.
+    """
+
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
 
 
 def _get_reply_text(completion: ChatCompletion) -> str:
@@ -35,7 +45,7 @@ def _get_reply_text(completion: ChatCompletion) -> str:
     # `error` is an OpenRouter extension, so the SDK types do not declare it.
     error = getattr(completion, "error", None) or getattr(choice, "error", None)
     if error:
-        raise OpenRouterError(f"OpenRouter error: {error}")
+        raise OpenRouterError(f"OpenRouter error: {error}", error.get("code"))
     if choice is None or not choice.message.content:
         raise OpenRouterError("OpenRouter sent back an empty reply")
     return choice.message.content

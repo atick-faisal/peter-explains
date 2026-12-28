@@ -98,10 +98,13 @@ def show_error_message(e: Exception):
     """
     Show an error message when the Peter Explains CLI encounters an error.
 
+    An error the user can fix gets a hint on how, instead of a random joke.
+
     Args:
         e (Exception): The exception that was raised.
     """
-    print(Fore.RED + ErrorMessage.get_random_message() + Style.RESET_ALL)
+    hint = ErrorMessage.HINTS.get(getattr(e, "status_code", None))
+    print(Fore.RED + (hint or ErrorMessage.get_random_message()) + Style.RESET_ALL)
     print(Fore.CYAN + "\nFor yo nerds...\n" + "-" * 15 + Style.RESET_ALL)
     print(redact_secrets(str(e)))
 

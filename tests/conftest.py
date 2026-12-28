@@ -2,7 +2,9 @@ import json
 from types import SimpleNamespace
 from typing import ClassVar
 
+import httpx2
 import pytest
+from openai import APIStatusError
 from openai.types.chat import ChatCompletion
 
 from peter_explains import peter_ai
@@ -54,6 +56,15 @@ class FakeCompletions:
             body = completion_body(
                 WITH_ARGUMENTS_RESPONSE if has_arguments else WITHOUT_ARGUMENTS_RESPONSE
             )
+        if FakeOpenRouterClient.http_status != 200:
+            raise APIStatusError(
+                f"Error code: {FakeOpenRouterClient.http_status} - {body}",
+                response=httpx2.Response(
+                    FakeOpenRouterClient.http_status,
+                    request=httpx2.Request("POST", peter_ai.OPENROUTER_BASE_URL),
+                ),
+                body=body,
+            )
         # The SDK builds replies this way too: without validation, so a body with
         # no `choices` gives None instead of raising.
         return ChatCompletion.construct(**body)
@@ -69,6 +80,8 @@ class FakeOpenRouterClient:
     closed: ClassVar[int] = 0
     # Set by a test to replace the canned reply.
     reply_body: ClassVar[dict | None] = None
+    # Set by a test to fail the request itself, as the SDK does for a 4xx or 5xx.
+    http_status: ClassVar[int] = 200
 
     def __init__(self, **options):
         FakeOpenRouterClient.options = options
@@ -83,6 +96,7 @@ class FakeOpenRouterClient:
         cls.calls = []
         cls.closed = 0
         cls.reply_body = None
+        cls.http_status = 200
 
 
 @pytest.fixture(autouse=True)
