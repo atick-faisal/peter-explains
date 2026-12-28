@@ -1,22 +1,19 @@
 ### Bug Fixes
-- Raise the `google-genai` floor to `>=2.0.0`. The declared floor was `>=1.5.0`, but
-  the client calls `aio.aclose()`, which only exists from 2.0.0 onward — any install
-  that resolved a 1.x release failed on every command.
-- Create the config directory before writing the API key, so `peter --api` no longer
-  crashes on a clean install.
+- Accept Google's newer, longer `AQ.` API keys. `peter --api` refused any key over 50
+  characters, so keys recently created in AI Studio could not be saved.
 
 ### Security
-- Write the API key file as `0600` inside a `0700` directory.
-- Restrict the cache directory to the owner, since `diskcache` unpickles its contents.
-- Redact the API key from error output, including the `key=` URL query-parameter form.
-- Strip control characters from model output so a response cannot emit terminal escape
-  sequences.
+- Redact `AQ.` API keys from error output, as already done for `AIza` keys.
 
 ### Changes
-- Drop `keyring` (unused) and `ruff` (a linter) from the runtime dependencies.
+- Switch the Gemini model from `gemini-3.1-flash-lite-preview`, which Google has shut
+  down, to `gemini-helium`.
+
+### Documentation
+- Replace the outdated `pip`, `requirements.txt` and `pylint` contributor steps with the
+  `uv` and `ruff` commands the project uses.
+- Clarify that the default test suite needs no API key, and that the CLI reads its key
+  from `peter --api` rather than an environment variable.
 
 ### Internal
-- The test suite now stubs the Gemini client and needs no API key; live tests moved
-  behind a `live` marker and a scheduled smoke workflow.
-- Pin all GitHub Actions to commit SHAs and apply least-privilege permissions.
-- Refresh locked dependencies.
+- Refresh locked dependencies and pinned GitHub Actions.
