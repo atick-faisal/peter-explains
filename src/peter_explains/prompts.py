@@ -27,6 +27,7 @@ class PromptType(Enum):
     {{
     "command_name": str,
     "purpose": str,
+    "syntax": str,
     "options": list[str],
     "examples": list[str]
     }}
