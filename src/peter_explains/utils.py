@@ -145,6 +145,12 @@ def show_peter_help():
         "* --version: Who cares what version this is?  It ain't gonna work right anyway.\n"
     )
 
+    print(Fore.YELLOW + "Pickin' My Brain:" + Style.RESET_ALL)
+    print(
+        "* PETER_MODEL: Set this environment variable to an OpenRouter model name and I'll use only that one."
+        "\nSome of 'em cost money. Run 'peter --delete-cache' after, or you'll get the old answers again.\n"
+    )
+
 
 def show_api_key_success_message():
     """

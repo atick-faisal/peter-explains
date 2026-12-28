@@ -122,4 +122,6 @@ def fake_openrouter(request, monkeypatch):
     FakeOpenRouterClient.reset()
     if request.node.get_closest_marker("live") is None:
         monkeypatch.setattr(peter_ai, "AsyncOpenAI", FakeOpenRouterClient)
+        # The developer's own choice of model must not change what the tests see.
+        monkeypatch.delenv("PETER_MODEL", raising=False)
     return FakeOpenRouterClient

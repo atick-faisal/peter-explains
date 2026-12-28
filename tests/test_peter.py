@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import pytest
 from click.testing import CliRunner
 
-from peter_explains import __version__
+from peter_explains import __models__, __version__
 from peter_explains.api_key import OpenRouterApiKey
 from peter_explains.main import peter
 from peter_explains.schema import CommandExplanation, CommandExplanationWithArguments
@@ -46,6 +46,7 @@ def test_peter_help_option():
     ret = runner.invoke(peter, ["--help"])
     assert ret.exit_code == 0
     assert "how to use" in ret.output.lower()
+    assert "PETER_MODEL" in ret.output
 
 
 def test_api_key_option():
@@ -188,6 +189,29 @@ def test_openrouter_request(set_api_key, fake_openrouter, command, explanation_t
     schema = explanation_type.RESPONSE_FORMAT["json_schema"]["schema"]
     assert all(f'"{key}"' in prompt_schema for key in schema["required"])
     assert fake_openrouter.closed == 1
+
+
+def test_chosen_model_replaces_the_default_list(
+    set_api_key, fake_openrouter, monkeypatch
+):
+    """PETER_MODEL is the only model asked, with no fallback to the free ones."""
+    monkeypatch.setenv("PETER_MODEL", " some-lab/paid-model ")
+    runner.invoke(peter, ["ls"])
+
+    [call] = fake_openrouter.calls
+    assert call["model"] == "some-lab/paid-model"
+    assert call["extra_body"] is None
+
+
+def test_blank_chosen_model_keeps_the_default_list(
+    set_api_key, fake_openrouter, monkeypatch
+):
+    """An empty PETER_MODEL counts as unset, not as a model with no name."""
+    monkeypatch.setenv("PETER_MODEL", " ")
+    runner.invoke(peter, ["ls"])
+
+    [call] = fake_openrouter.calls
+    assert (call["model"], *call["extra_body"]["models"]) == __models__
 
 
 UPSTREAM_ERROR = {"code": 502, "message": "Provider disconnected"}

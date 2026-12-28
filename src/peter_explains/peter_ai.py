@@ -1,3 +1,5 @@
+import os
+
 from openai import AsyncOpenAI
 from openai.types.chat import ChatCompletion
 
@@ -94,7 +96,10 @@ class PeterAi:
             prompt_type = PromptType.WITHOUT_ARGUMENTS
             explanation_type = CommandExplanation
 
-        first_model, *fallback_models = __models__
+        # A chosen model gets no fallbacks: the user should get that model or an error.
+        chosen_model = os.getenv("PETER_MODEL", "").strip()
+        models = (chosen_model,) if chosen_model else __models__
+        first_model, *fallback_models = models
         try:
             completion = await self.client.chat.completions.create(
                 model=first_model,
@@ -103,7 +108,7 @@ class PeterAi:
                 ],
                 response_format=explanation_type.RESPONSE_FORMAT,
                 # https://openrouter.ai/docs/guides/routing/model-fallbacks
-                extra_body={"models": fallback_models},
+                extra_body={"models": fallback_models} if fallback_models else None,
             )
             return explanation_type.from_response(_get_reply_text(completion))
         finally:
