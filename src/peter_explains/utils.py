@@ -36,6 +36,7 @@ def get_app_data_dir(app_name: str) -> str:
 
 _REDACTIONS = (
     (re.compile(r"AIza[0-9A-Za-z_-]{35}"), "<redacted>"),
+    (re.compile(r"\bAQ\.[0-9A-Za-z_-]{20,}"), "<redacted>"),
     (re.compile(r"((?:key|api_key)=)[^&\s\"']+", re.IGNORECASE), r"\1<redacted>"),
 )
 

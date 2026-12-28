@@ -10,6 +10,11 @@ from .utils import (
     show_no_api_key_error,
 )
 
+# Google documents no key length, so this is only a sanity check against typos.
+# Legacy "AIza" keys are 39 characters; newer "AQ." auth keys are longer (~53).
+MIN_API_KEY_LENGTH = 30
+MAX_API_KEY_LENGTH = 200
+
 
 class GoogleApiKey:
     """
@@ -49,12 +54,12 @@ class GoogleApiKey:
             api_key (str): The API key to be set.
 
         Raises:
-            ValueError: If the length of the API key is less than 30 or greater than 50.
+            SystemExit: With code 1 if the key length is implausible, 0 once saved.
 
         Returns:
             None
         """
-        if len(api_key) < 30 or len(api_key) > 50:
+        if not MIN_API_KEY_LENGTH <= len(api_key) <= MAX_API_KEY_LENGTH:
             show_crappy_api_key_error()
             sys.exit(1)
 
