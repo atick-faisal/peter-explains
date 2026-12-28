@@ -104,3 +104,9 @@ nav:
   #   - Advanced: examples/advanced.md
 
 copyright: Copyright &copy; 2023 Atick Faisal
+
+# Planning files for agents, not documentation. Leaving them out of `nav` is
+# not enough: MkDocs publishes every .md under docs/ unless it is excluded.
+exclude_docs: |
+  /goal.md
+  /features/

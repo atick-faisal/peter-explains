@@ -133,3 +133,22 @@ Model name is also defined there as `__model__` (currently `gemini-helium`)
 - Commands are normalized with `.strip().lower()` before processing
 - API key is required; tool provides helpful error messages if missing
 - Cache dramatically improves performance for repeated queries
+
+## Planning
+
+Work here is planned before it is built.
+
+- `docs/goal.md` is the north star: Problem, Success Criteria, Non-Goals,
+  Constraints. Read it first. It is immutable — changing it is a conversation,
+  not a routine edit.
+- `docs/features/` holds one directory per feature, named for its slug:
+  `plan.md` (whose `## Resolved` section is settled law), `tasks.md` (the
+  checklist and its task IDs), `decisions.md` (ADRs), and `pitfalls.md`
+  (footguns hit along the way). These are agent state, not published docs.
+- `/feature-plan` starts a new feature. `/implement` builds one task from an
+  existing one. `/task-plan`, `/write-adr`, `/log-pitfall` and
+  `/resolve-pitfall` are on-demand. None of them run on their own — a human
+  types them.
+- Every commit names its task in the subject, e.g.
+  `✨ feat(api): add refresh endpoint (AUTH-ROTATION-04)`. A commit that
+  genuinely belongs to no task says `[no-task]` instead.
