@@ -10,19 +10,21 @@ from .utils import (
     show_no_api_key_error,
 )
 
-# Google documents no key length, so this is only a sanity check against typos.
-# Legacy "AIza" keys are 39 characters; newer "AQ." auth keys are longer (~53).
+# https://openrouter.ai/docs/api/reference/authentication
+API_KEY_PREFIX = "sk-or-v1-"
+
+# OpenRouter documents no key length, so this is only a sanity check against typos.
 MIN_API_KEY_LENGTH = 30
 MAX_API_KEY_LENGTH = 200
 
 
-class GoogleApiKey:
+class OpenRouterApiKey:
     """
-    This class provides methods to get and set the Google AI platform API key.
+    This class provides methods to get and set the OpenRouter API key.
     """
 
     def __init__(self) -> None:
-        self.api_key_path = GoogleApiKey.get_api_key_file_path()
+        self.api_key_path = OpenRouterApiKey.get_api_key_file_path()
 
     @staticmethod
     def get_api_key_file_path() -> str:
@@ -36,15 +38,22 @@ class GoogleApiKey:
             str: The API key.
 
         Raises:
-            FileNotFoundError: If the API key file does not exist.
+            SystemExit: With code 1 if no OpenRouter key is stored.
         """
         if not os.path.exists(self.api_key_path):
             show_no_api_key_error()
             sys.exit(1)
 
         with open(self.api_key_path, "r", encoding="utf-8") as file:
-            data = json.load(file)
-            return data["api_key"]
+            api_key = json.load(file)["api_key"]
+
+        # Versions before the OpenRouter migration stored a Google key in this same
+        # file. Treat it as no key, so it is never sent to OpenRouter.
+        if not api_key.startswith(API_KEY_PREFIX):
+            show_no_api_key_error()
+            sys.exit(1)
+
+        return api_key
 
     def set(self, api_key: str):
         """
@@ -54,12 +63,15 @@ class GoogleApiKey:
             api_key (str): The API key to be set.
 
         Raises:
-            SystemExit: With code 1 if the key length is implausible, 0 once saved.
+            SystemExit: With code 1 if this is not a plausible OpenRouter key, 0 once saved.
 
         Returns:
             None
         """
-        if not MIN_API_KEY_LENGTH <= len(api_key) <= MAX_API_KEY_LENGTH:
+        if (
+            not api_key.startswith(API_KEY_PREFIX)
+            or not MIN_API_KEY_LENGTH <= len(api_key) <= MAX_API_KEY_LENGTH
+        ):
             show_crappy_api_key_error()
             sys.exit(1)
 

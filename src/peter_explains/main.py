@@ -3,7 +3,7 @@ import asyncio
 import click
 
 from . import __version__
-from .api_key import GoogleApiKey
+from .api_key import OpenRouterApiKey
 from .cache import PeterCache
 from .format import pretty_print_result
 from .peter_ai import PeterAi
@@ -52,10 +52,8 @@ async def main(command: str):
 
 @click.command()
 @click.argument("command", required=False)
-@click.option("--api", metavar="<API_KEY>", help="Set the Google AI platform API key")
-@click.option(
-    "--delete-api", is_flag=True, help="Deletes the Google AI platform API key"
-)
+@click.option("--api", metavar="<API_KEY>", help="Set the OpenRouter API key")
+@click.option("--delete-api", is_flag=True, help="Deletes the OpenRouter API key")
 @click.option("--delete-cache", is_flag=True, help="Delete the cache")
 @click.option("--help", "-h", is_flag=True, help="Display the help message")
 @click.version_option(__version__, prog_name="Peter Explains (peter)")
@@ -67,15 +65,15 @@ def peter(command, api, delete_api, delete_cache, help):
     It runs the main function using the asyncio library.
     """
     # Handle API key operations
-    google_api_key = GoogleApiKey()
+    api_key = OpenRouterApiKey()
 
     if api:
-        google_api_key.set(api)
+        api_key.set(api)
         click.echo("API key set successfully.")
         return
 
     if delete_api:
-        google_api_key.clear()
+        api_key.clear()
         click.echo("API key deleted successfully.")
         return
 

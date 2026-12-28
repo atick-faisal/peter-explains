@@ -5,8 +5,9 @@ import pytest
 
 from peter_explains import peter_ai
 
-FAKE_API_KEY = "AIza" + "x" * 35
-FAKE_AUTH_KEY = "AQ." + "x" * 50
+FAKE_API_KEY = "sk-or-v1-" + "x" * 64
+FAKE_GOOGLE_KEY = "AIza" + "x" * 35
+FAKE_GOOGLE_AUTH_KEY = "AQ." + "x" * 50
 
 WITHOUT_ARGUMENTS_RESPONSE = json.dumps(
     {
