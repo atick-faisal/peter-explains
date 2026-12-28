@@ -23,8 +23,8 @@ uv tool run hatch test --parallel --all --retries 2
 # Run tests with pytest directly
 uv tool run pytest
 
-# Tests require GOOGLE_API_KEY environment variable:
-export GOOGLE_API_KEY=<YOUR_API_KEY>
+# The default suite stubs Gemini and needs no API key. Live tests do:
+GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
 ```
 
 ### Linting
@@ -61,7 +61,7 @@ peter --delete-cache               # Clear explanation cache
 
 **AI Integration (`peter_ai.py:PeterAi`)**
 - Wraps Google Gemini API (`google-genai` library)
-- Uses model: `gemini-2.5-flash` (defined in `__init__.py`)
+- Uses model: `gemini-helium` (defined in `__init__.py`)
 - Two explanation modes:
   - Simple commands (no arguments): returns `CommandExplanation` with syntax, options, examples
   - Commands with arguments: returns `CommandExplanationWithArguments` with breakdown
@@ -78,7 +78,7 @@ peter --delete-cache               # Clear explanation cache
 **API Key Management (`api_key.py:GoogleApiKey`)**
 - Stores API key in JSON file (not keyring despite docstrings)
 - File location varies by OS (similar structure to cache)
-- Validates key length (30-50 characters)
+- Validates key length (30-200 characters)
 
 **Data Models (`schema.py`)**
 - `CommandExplanation`: For simple commands (command, purpose, syntax, options, examples)
@@ -118,13 +118,13 @@ All tests use Click's `CliRunner` for isolated CLI invocations.
 - Test Release: Builds and publishes to TestPyPI
 
 **CD Pipeline (`.github/workflows/cd.yml`)**
-- Triggers on version tags (e.g., `0.0.12`)
+- Triggers on version tags (e.g., `v0.0.15`)
 - Publishes to PyPI
 
 ## Version Management
 
 Version is defined in `src/peter_explains/__init__.py` as `__version__`
-Model name is also defined there as `__model__` (currently `gemini-2.5-flash`)
+Model name is also defined there as `__model__` (currently `gemini-helium`)
 
 ## Important Notes
 

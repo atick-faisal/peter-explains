@@ -70,24 +70,22 @@ Hey Meg, turns out even _I_ can't make this thing perfect on my own. If you're t
 ``` bash
 $ git clone https://github.com/atick-faisal/peter-explains
 $ cd peter-explains
-$ pip install -r requirements.txt
-$ pip install -r requirements-dev.txt
-$ pip install -e .
+$ uv sync --all-extras --dev
 ```
 
 > [!NOTE]
 > Make sure you test your crap before making a PR. I ain't got time for yo buggy code.
-> You're gonna need the API key in your exvironment to run the tests.
+> Run the tests like this (no API key needed, Gemini is faked):
 > ```bash
-> $ export GOOGLE_API_KEY=<YOUR_API_KEY>
+> $ uv run pytest
 > ```
-> Run the tests like this:
+> Wanna poke the real Gemini? That one needs a key and eats your quota:
 > ```bash
-> $ pytest
+> $ GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
 > ```
 > Don't forget to check your linting before pushing:
 > ```bash
-> $ python -m pylint $(git ls-files '*.py') --rcfile .pylintrc
+> $ uv tool run ruff check
 > ```
 
 

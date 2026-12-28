@@ -64,7 +64,7 @@ If you see a bunch of help text (and likely some insults from me), then congrats
 
 ### Important Note for API Keys
 
-Don't forget, you'll need a fancy-pants API key from wherever you're gettin' your LLM stuff. You'll need to set that up as an environment variable: [https://aistudio.google.com/app/](https://aistudio.google.com/app/) before this tool will really work. Don't come cryin' to me if you skip this part.
+Don't forget, you'll need a fancy-pants API key from wherever you're gettin' your LLM stuff. Grab one from [https://aistudio.google.com/app/](https://aistudio.google.com/app/) and save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
 
 ## Troubleshooting (When Things Go Wrong, As They Probably Will)
 

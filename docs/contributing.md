@@ -18,12 +18,12 @@ There's more to this than just Brian's stupid, existential ramblings. Here's how
 **Before You Dive In:**
 
 -   **Read the Docs:** We got a whole bunch of [documentation](https://atick.dev/peter-explains/) to help you get started. Read it like you're studyin' for a test, and you'll be less lost than Meg at a family dinner.
--   **Get the API Key:** You need a fancy-pants API key from [here](https://aistudio.google.com/app/). You'll need to set that up as an environment variable before this tool will really work. Don't come cryin' to me if you skip this part.
+-   **Get the API Key:** You need a fancy-pants API key from [here](https://aistudio.google.com/app/). Save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
     
     !!! important
-        Make sure to save it to your Environment by running the following. You're gonna need it to run the tests.:
+        The regular tests fake Gemini, so they don't need a key. Only the live tests do:
         ```bash
-        $ export GOOGLE_API_KEY=<YOUR_API_KEY>
+        $ GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
         ```
 
 -   **Git Gud:** You better know how to use Git before you start messin' with the code. Unless you wanna end up like Cleveland after a night at the Drunken Clam, learn the basics.
@@ -41,19 +41,12 @@ There's more to this than just Brian's stupid, existential ramblings. Here's how
     !!! tip
         Theres tests in the `tests` directory. Run them to make sure your changes don't break anything.
         ```bash
-        $ pytest
+        $ uv run pytest
         ```
         You wanna see something like this:
         ```
-        =========== test session starts ==========
-        platform linux -- Python 3.10.12, pytest-8.2.0, pluggy-1.5.0
-        rootdir: /mnt/Data/Cloud/Python/peter-explains
-        plugins: cov-5.0.0, console-scripts-1.4.1
-        collected 7 items                
-
-        tests/peter_explains/test_peter.py .......  [100%]
-
-        =========== 7 passed in 17.51s ===========
+        ...............                            [100%]
+        15 passed, 2 deselected in 1.97s
         ```
 
 5. **Push It Good:** Push your changes to your forked repository. This is like showin' off your work to the class.
@@ -61,11 +54,11 @@ There's more to this than just Brian's stupid, existential ramblings. Here's how
     !!! tip
         You might wanna check yo linting before you push. Run the following to check for any linting errors:
         ```bash
-        $ python -m pylint python -m pylint $(git ls-files '*.py') --rcfile .pylintrc
+        $ uv tool run ruff check
         ```
-        It better be a 10.0/10.0 like Peter's IQ.
+        It better be spotless, like Peter's criminal record.
         ```
-        Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+        All checks passed!
         ```
 
 6. **Pull Request Time:** Open a pull request to this repository. This is basically sayin', "Hey, check out my awesome changes!"
