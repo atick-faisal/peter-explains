@@ -2,7 +2,7 @@ from google import genai
 from google.genai import types
 
 from . import __model__
-from .api_key import GoogleApiKey
+from .api_key import OpenRouterApiKey
 from .prompts import PromptType
 from .schema import CommandExplanation, CommandExplanationWithArguments
 
@@ -19,7 +19,7 @@ class PeterAi:
         Returns:
         - None
         """
-        api_key = GoogleApiKey().get()
+        api_key = OpenRouterApiKey().get()
         self.safety_settings = [
             {
                 "category": "HARM_CATEGORY_DANGEROUS",

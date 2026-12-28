@@ -35,6 +35,8 @@ def get_app_data_dir(app_name: str) -> str:
     return app_data_dir
 
 _REDACTIONS = (
+    (re.compile(r"\bsk-or-[0-9A-Za-z_-]{20,}"), "<redacted>"),
+    # Google key formats, from before the OpenRouter migration.
     (re.compile(r"AIza[0-9A-Za-z_-]{35}"), "<redacted>"),
     (re.compile(r"\bAQ\.[0-9A-Za-z_-]{20,}"), "<redacted>"),
     (re.compile(r"((?:key|api_key)=)[^&\s\"']+", re.IGNORECASE), r"\1<redacted>"),
@@ -58,9 +60,9 @@ def show_no_api_key_error():
     )
     print(Fore.YELLOW + "\nAlright, numbskull, listen up:" + Style.RESET_ALL)
     print(
-        f"1. Go to this fancy website: {Fore.LIGHTBLUE_EX}{'https://aistudio.google.com/app/'}{Style.RESET_ALL}"
+        f"1. Go to this fancy website: {Fore.LIGHTBLUE_EX}{'https://openrouter.ai/keys'}{Style.RESET_ALL}"
     )
-    print("2. Get yourself one of those API key thingies.")
+    print("2. Get yourself one of those OpenRouter API key thingies. Starts with 'sk-or-v1-'.")
     print(
         f"3. Then you gotta run {Fore.LIGHTBLUE_EX}peter --api <YOUR KEY>{Style.RESET_ALL}. Don't screw it up."
     )
@@ -73,7 +75,7 @@ def show_no_api_key_error():
 def show_crappy_api_key_error():
     print(
         Fore.RED
-        + "I saw whatcha tried to do there. Gimme a valid key. Giggity giggity goo!"
+        + "I saw whatcha tried to do there. Gimme a valid key from OpenRouter, starts with 'sk-or-v1-'. Giggity giggity goo!"
         + Style.RESET_ALL
     )
 
@@ -128,7 +130,7 @@ def show_peter_help():
     print(Fore.YELLOW + "Other Useless Crap:" + Style.RESET_ALL)
     print(
         Fore.GREEN
-        + "* --api [API_KEY]: Gotta do it before doin anythihg stupid."
+        + "* --api [API_KEY]: Your OpenRouter API key. Gotta do it before doin anythihg stupid."
         + Style.RESET_ALL
     )
     print(
