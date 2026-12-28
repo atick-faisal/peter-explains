@@ -27,10 +27,8 @@ dependencies = [
     "click>=8.1.8",
     "colorama>=0.4.6",
     "diskcache>=5.6.3",
-    # 2.0.0 is the first release with client.aio.aclose(), which peter_ai
-    # calls to avoid an event-loop error on Python 3.10.
-    "google-genai>=2.0.0",
     "json-repair>=0.39.1",
+    "openai>=3.76.1",
 ]
 
 [project.scripts]
