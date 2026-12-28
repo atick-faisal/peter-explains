@@ -229,3 +229,29 @@ def test_failed_reply_is_shown_and_not_cached(
     retried = runner.invoke(peter, ["ls"])
     assert "purpose" in retried.output.lower()
     assert len(fake_openrouter.calls) == 2
+
+
+@pytest.mark.parametrize("arrives_as", ["http status", "top-level", "on the choice"])
+@pytest.mark.parametrize(
+    ("code", "hint"),
+    [
+        (401, "https://openrouter.ai/keys"),
+        (402, "https://openrouter.ai/credits"),
+        (429, "midnight UTC"),
+    ],
+)
+def test_fixable_error_shows_a_hint(
+    set_api_key, fake_openrouter, code, hint, arrives_as
+):
+    """The user is told how to fix a key, credit or limit problem, however it arrives."""
+    error = {"code": code, "message": "Upstream says no"}
+    if arrives_as == "on the choice":
+        fake_openrouter.reply_body = {"choices": [{"index": 0, "error": error}]}
+    else:
+        fake_openrouter.reply_body = {"error": error}
+    if arrives_as == "http status":
+        fake_openrouter.http_status = code
+
+    ret = runner.invoke(peter, ["ls"])
+    assert hint in ret.output
+    assert "Upstream says no" in ret.output  # the details are still shown

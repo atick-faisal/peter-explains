@@ -44,6 +44,26 @@ class ErrorMessage:
         "I swear, this thing's got more bugs than the Griffin house. And that's sayin' somethin'.",
     ]
 
+    # Failures the user can fix, by HTTP status.
+    # https://openrouter.ai/docs/api/reference/limits
+    HINTS: ClassVar[dict[int, str]] = {
+        401: (
+            "OpenRouter ain't buyin' your API key. It's wrong, disabled or deleted.\n"
+            "Get a new one at https://openrouter.ai/keys, then run peter --api <YOUR KEY>."
+        ),
+        # A negative balance blocks the free models too.
+        402: (
+            "You're outta OpenRouter credits, like me after a night at The Clam.\n"
+            "Add some at https://openrouter.ai/credits. If your balance is below zero, "
+            "even the free models won't work."
+        ),
+        429: (
+            "Whoa, you hit OpenRouter's request limit. Wait a minute and try again.\n"
+            "Still broken? You probably used up today's free requests. "
+            "They come back at midnight UTC."
+        ),
+    }
+
     @staticmethod
     def get_random_message() -> str:
         """
