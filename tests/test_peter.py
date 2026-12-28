@@ -8,8 +8,9 @@ from click.testing import CliRunner
 from peter_explains import __version__
 from peter_explains.api_key import GoogleApiKey
 from peter_explains.main import peter
+from peter_explains.utils import redact_secrets
 
-from .conftest import FAKE_API_KEY
+from .conftest import FAKE_API_KEY, FAKE_AUTH_KEY
 
 if TYPE_CHECKING:
     from click import BaseCommand
@@ -39,12 +40,19 @@ def test_peter_help_option():
     assert "how to use" in ret.output.lower()
 
 
-def test_api_key_option():
-    """Test setting the API key."""
-    ret = runner.invoke(peter, ["--api", FAKE_API_KEY])
+@pytest.mark.parametrize("api_key", [FAKE_API_KEY, FAKE_AUTH_KEY])
+def test_api_key_option(api_key):
+    """Both legacy and newer auth keys can be stored."""
+    ret = runner.invoke(peter, ["--api", api_key])
     assert ret.exit_code == 0
     assert "there ya go" in ret.output.lower()
-    assert GoogleApiKey().get() == FAKE_API_KEY
+    assert GoogleApiKey().get() == api_key
+
+
+@pytest.mark.parametrize("api_key", [FAKE_API_KEY, FAKE_AUTH_KEY])
+def test_api_key_is_redacted(api_key):
+    """Neither key format may leak through error output."""
+    assert redact_secrets(f"bad key {api_key}!") == "bad key <redacted>!"
 
 
 @pytest.mark.skipif(os.name != "posix", reason="POSIX permission bits only")
@@ -54,9 +62,10 @@ def test_api_key_file_is_not_world_readable(set_api_key):
     assert stat.S_IMODE(mode) & 0o077 == 0
 
 
-def test_api_key_rejects_implausible_key():
+@pytest.mark.parametrize("api_key", ["too-short", "x" * 201])
+def test_api_key_rejects_implausible_key(api_key):
     """Keys outside the accepted length range are refused."""
-    ret = runner.invoke(peter, ["--api", "too-short"])
+    ret = runner.invoke(peter, ["--api", api_key])
     assert ret.exit_code == 1
     assert "valid key" in ret.output.lower()
 
