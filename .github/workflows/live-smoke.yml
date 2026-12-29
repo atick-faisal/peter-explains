@@ -1,6 +1,6 @@
 name: 🔴 Live API Smoke Test
 
-# The only workflow that touches GOOGLE_API_KEY. Deliberately not run on
+# The only workflow that touches OPENROUTER_API_KEY. Deliberately not run on
 # pull_request: Renovate opens PRs constantly, and each run would burn quota
 # and expose the secret to freshly-bumped dependency code.
 on:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   live-smoke:
-    name: 🌐 Hit the Real Gemini API
+    name: 🌐 Hit the Real OpenRouter API
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout Repository
@@ -38,5 +38,5 @@ jobs:
       - name: 🚀 Run Live Tests
         # Secret is scoped to this step only, not the whole job.
         env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run pytest -m live -v

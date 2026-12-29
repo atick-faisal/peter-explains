@@ -49,7 +49,7 @@ build-backend = "hatchling.build"
 packages = ["src/peter_explains"]
 
 [tool.pytest.ini_options]
-markers = ["live: hits the real Gemini API; requires GOOGLE_API_KEY"]
+markers = ["live: hits the real OpenRouter API; requires OPENROUTER_API_KEY"]
 # Live tests consume API quota. CLI -m overrides this, so the scheduled
 # smoke workflow opts back in with `-m live`.
 addopts = "-m 'not live'"
