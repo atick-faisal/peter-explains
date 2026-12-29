@@ -180,7 +180,8 @@ def test_openrouter_request(set_api_key, fake_openrouter, command, explanation_t
     [call] = fake_openrouter.calls
     assert call["model"] == "~z-ai/glm-latest:free"
     assert call["extra_body"] == {
-        "models": ["nvidia/nemotron-3.5-super-vl:free", "openrouter/free"]
+        "models": ["nvidia/nemotron-3.5-super-vl:free", "openrouter/free"],
+        "reasoning": {"enabled": False},
     }
     assert call["response_format"] == explanation_type.RESPONSE_FORMAT
     # The prompt must describe every key that the parser requires.
@@ -194,7 +195,7 @@ def test_openrouter_request(set_api_key, fake_openrouter, command, explanation_t
 def test_chosen_model_replaces_the_default_list(
     set_api_key, fake_openrouter, monkeypatch
 ):
-    """PETER_MODEL is the only model asked, with no fallback to the free ones."""
+    """PETER_MODEL is the only model asked, with no fallback and its own reasoning."""
     monkeypatch.setenv("PETER_MODEL", " some-lab/paid-model ")
     runner.invoke(peter, ["ls"])
 
