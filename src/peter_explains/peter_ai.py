@@ -100,6 +100,13 @@ class PeterAi:
         chosen_model = os.getenv("PETER_MODEL", "").strip()
         models = (chosen_model,) if chosen_model else __models__
         first_model, *fallback_models = models
+        # https://openrouter.ai/docs/guides/routing/model-fallbacks
+        extra_body = {
+            "models": fallback_models,
+            # Reasoning took the free models past the 30-second cutoff. A chosen model
+            # keeps its own setting, as some models refuse to turn reasoning off.
+            "reasoning": {"enabled": False},
+        }
         try:
             completion = await self.client.chat.completions.create(
                 model=first_model,
@@ -107,8 +114,7 @@ class PeterAi:
                     {"role": "user", "content": prompt_type.format(command=command)}
                 ],
                 response_format=explanation_type.RESPONSE_FORMAT,
-                # https://openrouter.ai/docs/guides/routing/model-fallbacks
-                extra_body={"models": fallback_models} if fallback_models else None,
+                extra_body=None if chosen_model else extra_body,
             )
             return explanation_type.from_response(_get_reply_text(completion))
         finally:
