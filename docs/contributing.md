@@ -18,12 +18,12 @@ There's more to this than just Brian's stupid, existential ramblings. Here's how
 **Before You Dive In:**
 
 -   **Read the Docs:** We got a whole bunch of [documentation](https://atick.dev/peter-explains/) to help you get started. Read it like you're studyin' for a test, and you'll be less lost than Meg at a family dinner.
--   **Get the API Key:** You need a fancy-pants API key from [here](https://aistudio.google.com/app/). Save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
+-   **Get the API Key:** You need a fancy-pants API key from [here](https://openrouter.ai/keys). Save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
     
     !!! important
-        The regular tests fake Gemini, so they don't need a key. Only the live tests do:
+        The regular tests fake OpenRouter, so they don't need a key. Only the live tests do:
         ```bash
-        $ GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
+        $ OPENROUTER_API_KEY=<YOUR_API_KEY> uv run pytest -m live
         ```
 
 -   **Git Gud:** You better know how to use Git before you start messin' with the code. Unless you wanna end up like Cleveland after a night at the Drunken Clam, learn the basics.

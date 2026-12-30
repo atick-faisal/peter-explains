@@ -21,6 +21,19 @@ Saw linux command and wanna know what it does. Wrap it with those `" "` thingies
 $ peter "sudo rm -rf /"
 ```
 
+### Pickin' My Brain (For Snobs)
+
+I use free models unless you tell me otherwise. OpenRouter gives ya 20 free requests a minute and 50 a day, or 1,000 a day once you've bought $10 of credits in total. Askin' for the same command twice don't count, 'cause I remember that stuff.
+
+Want a different [model](https://openrouter.ai/models)? Set `PETER_MODEL` and I'll use only that one. Some of 'em cost money:
+
+```bash
+$ export PETER_MODEL=<MODEL_NAME>
+$ peter --delete-cache
+```
+
+Don't skip that second line, or you'll get the old answers again.
+
 ### Getting Help
 Use `--help` to display a list of all these amazing features (and to re-read the insults I wrote for ya).
 

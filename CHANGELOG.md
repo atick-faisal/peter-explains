@@ -1,13 +1,17 @@
-### Bug Fixes
-- Accept Google's newer, longer `AQ.` API keys. `peter --api` refused any key over 50
-  characters, so keys recently created in AI Studio could not be saved.
+### Breaking Changes
+- **Existing users need a new API key.** Peter now uses OpenRouter instead of Google
+  Gemini, and Google keys no longer work. Get a free key at https://openrouter.ai/keys,
+  then run `peter --api <YOUR_API_KEY>`. This replaces your old key.
+
+### Features
+- Use free models by default, and move to another one when a model fails.
+- Set the `PETER_MODEL` environment variable to use one model of your choice, including
+  paid ones. Run `peter --delete-cache` afterwards to replace saved answers.
+- Explain how to fix a rejected API key, missing credits or a used-up request limit.
 
 ### Security
-- Redact `AQ.` API keys from error output, as already done for `AIza` keys.
-
-### Changes
-- Switch the Gemini model from `gemini-3.1-flash-lite-preview`, which Google has shut
-  down, to `gemini-helium`.
+- Redact OpenRouter keys and Google's newer `AQ.` keys from error output.
+- Never send a Google key saved by an older version to OpenRouter.
 
 ### Documentation
 - Replace the outdated `pip`, `requirements.txt` and `pylint` contributor steps with the
