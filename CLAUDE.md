@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-`peter-explains` is a CLI tool that translates Linux commands into humorous explanations using Google's Gemini AI, styled after Peter Griffin from Family Guy. The tool accepts commands, queries the Gemini API, and returns entertaining yet educational explanations with caching for performance.
+`peter-explains` is a CLI tool that translates Linux commands into humorous explanations using AI models served by OpenRouter, styled after Peter Griffin from Family Guy. The tool accepts commands, queries the OpenRouter API, and returns entertaining yet educational explanations with caching for performance.
 
 ## Build System & Development Commands
 
@@ -23,8 +23,8 @@ uv tool run hatch test --parallel --all --retries 2
 # Run tests with pytest directly
 uv tool run pytest
 
-# The default suite stubs Gemini and needs no API key. Live tests do:
-GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
+# The default suite stubs OpenRouter and needs no API key. Live tests do:
+OPENROUTER_API_KEY=<YOUR_API_KEY> uv run pytest -m live
 ```
 
 ### Linting
@@ -60,12 +60,15 @@ peter --delete-cache               # Clear explanation cache
 - Dispatches to async `main()` for command explanations
 
 **AI Integration (`peter_ai.py:PeterAi`)**
-- Wraps Google Gemini API (`google-genai` library)
-- Uses model: `gemini-helium` (defined in `__init__.py`)
+- Calls OpenRouter through the `openai` SDK
+- Tries the free models in `__models__` (defined in `__init__.py`) in order; OpenRouter does the
+  fallback within one request
+- `PETER_MODEL` replaces that list with one chosen model and no fallback
+- An error inside an HTTP 200 reply raises `OpenRouterError`, so it is never cached
 - Two explanation modes:
   - Simple commands (no arguments): returns `CommandExplanation` with syntax, options, examples
   - Commands with arguments: returns `CommandExplanationWithArguments` with breakdown
-- Safety settings configured to `BLOCK_NONE` to allow Peter Griffin's humor
+- Requests structured output using each dataclass's `RESPONSE_FORMAT`
 
 **Caching System (`cache.py:PeterCache`)**
 - Uses `diskcache` library for persistent local caching
@@ -75,10 +78,11 @@ peter --delete-cache               # Clear explanation cache
   - Windows: `%LOCALAPPDATA%/peter-explains/cache`
 - Significantly speeds up repeated command lookups
 
-**API Key Management (`api_key.py:GoogleApiKey`)**
+**API Key Management (`api_key.py:OpenRouterApiKey`)**
 - Stores API key in JSON file (not keyring despite docstrings)
 - File location varies by OS (similar structure to cache)
-- Validates key length (30-200 characters)
+- Accepts only keys that start with `sk-or-v1-` and are 30-200 characters long
+- Treats a stored Google key, left by older versions, as no key
 
 **Data Models (`schema.py`)**
 - `CommandExplanation`: For simple commands (command, purpose, syntax, options, examples)
@@ -95,7 +99,7 @@ peter --delete-cache               # Clear explanation cache
 1. User invokes `peter <command>`
 2. Click parses arguments, checks for flags (--api, --delete-cache, etc.)
 3. If explaining command: async `main()` is called
-4. Check cache first; if miss, query Gemini API with loading animation
+4. Check cache first; if miss, query OpenRouter with loading animation
 5. Parse JSON response into appropriate schema object
 6. Pretty-print result with formatting from `format.py`
 7. Save result to cache for future use
@@ -124,7 +128,7 @@ All tests use Click's `CliRunner` for isolated CLI invocations.
 ## Version Management
 
 Version is defined in `src/peter_explains/__init__.py` as `__version__`
-Model name is also defined there as `__model__` (currently `gemini-helium`)
+The default models are also defined there as `__models__`
 
 ## Important Notes
 
