@@ -21,7 +21,7 @@ Alright folks, if you wanna get this hot mess of a tool onto your computer, pay 
     $ pip install peter-explains
     ```
     This tells PIP to fetch the 'peter-explains' package and install it for ya. Ain't technology amazing?
-3. **Set the API Key:** Get one o those for free from [here](https://aistudio.google.com/app/). The run:
+3. **Set the API Key:** Get one o those for free from [here](https://openrouter.ai/keys). Then run:
 ``` bash
 $ peter --api <YOUR_API_KEY>
 ```
@@ -29,9 +29,9 @@ $ peter --api <YOUR_API_KEY>
 !!! warning
     ### Retep is gonna ruin your day if you try to use it without the API KEY
    
-        Don't worry. Meg's here to help. You need a FREE Google Gemini API KEY.
+        Don't worry. Meg's here to help. You need a FREE OpenRouter API KEY. Starts with `sk-or-v1-`.
    
-        - Get yours from here: [https://aistudio.google.com/app/](https://aistudio.google.com/app/)
+        - Get yours from here: [https://openrouter.ai/keys](https://openrouter.ai/keys)
         - Save the `API KEY` to your Environment by running the following:
    
           $ peter --api <YOUR_API_KEY>
@@ -64,7 +64,7 @@ If you see a bunch of help text (and likely some insults from me), then congrats
 
 ### Important Note for API Keys
 
-Don't forget, you'll need a fancy-pants API key from wherever you're gettin' your LLM stuff. Grab one from [https://aistudio.google.com/app/](https://aistudio.google.com/app/) and save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
+Don't forget, you'll need a fancy-pants API key from wherever you're gettin' your LLM stuff. Grab one from [https://openrouter.ai/keys](https://openrouter.ai/keys) and save it with `peter --api <YOUR_API_KEY>` before this tool will really work. Don't come cryin' to me if you skip this part.
 
 ## Troubleshooting (When Things Go Wrong, As They Probably Will)
 

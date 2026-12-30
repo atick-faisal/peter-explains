@@ -9,7 +9,7 @@ Hey Lois, ever wanted to understand those geeky Linux commands but were afraid y
 ### **How the Heck Does This Work?**
 
 1. **You type somethin' like:** `peter ls` or `peter "grep hello world.txt"`
-2. **I whip out my trusty Gemini AI translator:** This thing's smarter than Stewie after a bowl of spinach, and it'll turn that boring command into a hilarious hot mess of an explanation.
+2. **I whip out my trusty AI translator from OpenRouter:** This thing's smarter than Stewie after a bowl of spinach, and it'll turn that boring command into a hilarious hot mess of an explanation.
 3. **You laugh (or groan), but hey, at least you learn somethin':** Maybe you'll actually remember what those commands do instead of just blindly copying stuff from the internet like a parrot.
 
 ### **Gettin' Started (For Dummies Like Me)** <img src="https://raw.githubusercontent.com/atick-faisal/peter-explains/main/docs/assets/apikey.png" alt="Whatever" width="250" align="right" role="img">
@@ -19,7 +19,7 @@ Hey Lois, ever wanted to understand those geeky Linux commands but were afraid y
     ``` bash
      $ pip install peter-explains
     ```
-3. **Set the API Key:** Get one o those for free from [here](https://aistudio.google.com/app/). The run:
+3. **Set the API Key:** Get one o those for free from [here](https://openrouter.ai/keys). Then run:
     ``` bash
      $ peter --api <YOUR_API_KEY> 
      $ peter --api <YOUR_CORRECT_API_KEY>
@@ -36,9 +36,9 @@ Hey Lois, ever wanted to understand those geeky Linux commands but were afraid y
 > [!WARNING]
 > ### Retep is gonna ruin your day if you try to use it without the API KEY
 > 
->     Don't worry. Meg's here to help. You need a FREE Google Gemini API KEY.
+>     Don't worry. Meg's here to help. You need a FREE OpenRouter API KEY. Starts with `sk-or-v1-`.
 > 
->     - Get yours from here: [https://aistudio.google.com/app/](https://aistudio.google.com/app/)
+>     - Get yours from here: [https://openrouter.ai/keys](https://openrouter.ai/keys)
 >     - Save the `API KEY` to your Environment by running the following:
 > 
 >       $ peter --api <YOUR_API_KEY> 
@@ -75,13 +75,13 @@ $ uv sync --all-extras --dev
 
 > [!NOTE]
 > Make sure you test your crap before making a PR. I ain't got time for yo buggy code.
-> Run the tests like this (no API key needed, Gemini is faked):
+> Run the tests like this (no API key needed, OpenRouter is faked):
 > ```bash
 > $ uv run pytest
 > ```
-> Wanna poke the real Gemini? That one needs a key and eats your quota:
+> Wanna poke the real OpenRouter? That one needs a key and eats your quota:
 > ```bash
-> $ GOOGLE_API_KEY=<YOUR_API_KEY> uv run pytest -m live
+> $ OPENROUTER_API_KEY=<YOUR_API_KEY> uv run pytest -m live
 > ```
 > Don't forget to check your linting before pushing:
 > ```bash
