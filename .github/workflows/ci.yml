@@ -8,7 +8,7 @@ on:
     branches:
       - main
 
-# No job here needs a Gemini API key: the test suite stubs the client.
+# No job here needs an OpenRouter API key: the test suite stubs the client.
 # Live API coverage lives in live-smoke.yml.
 permissions:
   contents: read

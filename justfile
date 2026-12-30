@@ -21,7 +21,7 @@ verify:
 lint:
     uv tool run ruff check
 
-# Test suite on Python 3.10, 3.11 and 3.12 (Gemini is faked, no API key needed)
+# Test suite on Python 3.10, 3.11 and 3.12 (OpenRouter is faked, no API key needed)
 test:
     uv tool run hatch test --parallel --all
 
