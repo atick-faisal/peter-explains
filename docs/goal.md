@@ -27,7 +27,7 @@ from the internet without understanding or remembering what they do.
 
 - Python 3.10 or newer, tested on 3.10, 3.11 and 3.12.
 - Runs on macOS, Linux and Windows.
-- Explanations currently come from Google's Gemini API, using a key the user
+- Explanations come from models served by OpenRouter, using a key the user
   supplies.
 - Distributed on PyPI as `peter-explains`; the command is `peter`.
-- The default test suite needs no API key and no network access to Gemini.
+- The default test suite needs no API key and no network access to OpenRouter.
