@@ -1,7 +1,7 @@
 ---
 slug: openrouter-migration
 title: OpenRouter migration
-status: shipped
+status: in-progress
 created: 2026-12-28
 ---
 
