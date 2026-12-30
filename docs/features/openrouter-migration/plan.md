@@ -1,7 +1,7 @@
 ---
 slug: openrouter-migration
 title: OpenRouter migration
-status: in-progress
+status: shipped
 created: 2026-12-28
 ---
 
@@ -64,6 +64,19 @@ output formatting and the overall flow in `main.py` do not change.
   but do not mention the router.
 - Whether the chosen free models keep Peter's voice without refusing, stay technically accurate, and
   answer within 30 seconds.
+
+**Confirmed with a real key on 2026-12-30, with reasoning off**
+
+- `openrouter/free` works alone (6 of 6 calls, five different models, 2 to 6 seconds) and is
+  accepted at the end of the fallback list.
+- `~z-ai/glm-latest:free`, first in Q2's list, answered none of 10 calls. It was rate-limited
+  upstream, and OpenRouter lists its reasoning as mandatory. With another such model listed first,
+  OpenRouter refused the whole request and did not try the next model.
+- The maintainer therefore approved a new default list: `nvidia/nemotron-3.5-super-vl:free`, then
+  `particle-ai/particle-1:free`, then `openrouter/free`. This replaces the model names in Q2. A
+  forced fallback to Particle answered in 9.5 seconds.
+- Nemotron gave seven answers in 3 to 6 seconds, all in Peter's voice and with no refusals. One
+  example was misleading: `chmod -R 600` on a folder, which also stops its owner opening it.
 
 ## Open Questions
 
