@@ -1019,6 +1019,17 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>peter<span class="w"> </span><span class="s2">"find . -name "</span>node_modules<span class="s2">" -type d -prune -exec rm -rf '{}' +"</span>
 </span></code></pre></div></p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Been usin' me since the Google days? Your old key's deader than my diet. Upgrade me, then get a free key from <a href="https://openrouter.ai/keys">OpenRouter</a>:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>peter-explains
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>$<span class="w"> </span>peter<span class="w"> </span>--api<span class="w"> </span>&lt;YOUR_API_KEY&gt;
+</span></code></pre></div></p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Too fancy for my free models? Set <code>PETER_MODEL</code> to <a href="usage/">pick your own</a>.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <h3 id="retep-is-gonna-ruin-your-day-if-you-try-to-use-it-without-the-api-key">Retep is gonna ruin your day if you try to use it without the API KEY</h3>
@@ -1033,12 +1044,12 @@
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>If yo dumbass scews up setting the API key, run the following to delete and try setting it up again.
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>peter<span class="w"> </span>--delete-api
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>peter<span class="w"> </span>--delete-api
 </span></code></pre></div></p>
 </div>
 <h3 id="help">Help</h3>
 <p>Run the following for help. Probally won't help.
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>peter<span class="w"> </span>--help
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>peter<span class="w"> </span>--help
 </span></code></pre></div>
 Need more?</p>
 <p align="center">
@@ -1049,21 +1060,21 @@ Need more?</p>
 
 <h3 id="for-the-brainiacs-aka-potential-contributors"><strong>For the Brainiacs (a.k.a. Potential Contributors)</strong></h3>
 <p>Hey Meg, turns out even <em>I</em> can't make this thing perfect on my own. If you're the type who knows their way around Python and AI, feel free to poke around the code and make it even funnier (or, dare I say, <em>educational</em>).</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/atick-faisal/peter-explains
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>peter-explains
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>$<span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras<span class="w"> </span>--dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/atick-faisal/peter-explains
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>peter-explains
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>$<span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras<span class="w"> </span>--dev
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Make sure you test your crap before making a PR. I ain't got time for yo buggy code.
 Run the tests like this (no API key needed, OpenRouter is faked):
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
 </span></code></pre></div>
 Wanna poke the real OpenRouter? That one needs a key and eats your quota:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span><span class="nv">OPENROUTER_API_KEY</span><span class="o">=</span>&lt;YOUR_API_KEY&gt;<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>live
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span><span class="nv">OPENROUTER_API_KEY</span><span class="o">=</span>&lt;YOUR_API_KEY&gt;<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>live
 </span></code></pre></div>
 Don't forget to check your linting before pushing:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>uv<span class="w"> </span>tool<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>uv<span class="w"> </span>tool<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check
 </span></code></pre></div></p>
 </div>
 <h3 id="disclaimer"><strong>Disclaimer</strong> <img src="assets/meg.png" alt="Whatever" width="150" height="150" align="left"></h3>
