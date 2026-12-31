@@ -178,9 +178,9 @@ def test_openrouter_request(set_api_key, fake_openrouter, command, explanation_t
         "max_retries": 0,
     }
     [call] = fake_openrouter.calls
-    assert call["model"] == "nvidia/nemotron-3.5-super-vl:free"
+    assert call["model"] == "particle-ai/particle-1:free"
     assert call["extra_body"] == {
-        "models": ["particle-ai/particle-1:free", "openrouter/free"],
+        "models": ["nvidia/nemotron-3.5-super-vl:free", "openrouter/free"],
         "reasoning": {"enabled": False},
     }
     assert call["response_format"] == explanation_type.RESPONSE_FORMAT

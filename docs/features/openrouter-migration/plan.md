@@ -78,6 +78,15 @@ output formatting and the overall flow in `main.py` do not change.
 - Nemotron gave seven answers in 3 to 6 seconds, all in Peter's voice and with no refusals. One
   example was misleading: `chmod -R 600` on a folder, which also stops its owner opening it.
 
+**Model order changed on 2026-12-31**
+
+- The live test on `main` hit the 30-second cutoff on one of its two calls. OpenRouter listed
+  Nemotron at 83% uptime over the last day and Particle at 100%. The log does not show which model
+  handled the call. OpenRouter falls back when a model fails, not when it is slow.
+- Particle alone, with reasoning off, answered 5 of 6 calls in 7 to 17 seconds, in Peter's voice.
+  The sixth was rate-limited within half a second, which the fallback list covers.
+- The maintainer therefore approved putting Particle first, then Nemotron, then `openrouter/free`.
+
 ## Open Questions
 
 ## Resolved
