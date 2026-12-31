@@ -45,8 +45,8 @@ There's more to this than just Brian's stupid, existential ramblings. Here's how
         ```
         You wanna see something like this:
         ```
-        ...............                            [100%]
-        15 passed, 2 deselected in 1.97s
+        ....................................       [100%]
+        36 passed, 2 deselected in 1.97s
         ```
 
 5. **Push It Good:** Push your changes to your forked repository. This is like showin' off your work to the class.

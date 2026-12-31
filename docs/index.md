@@ -33,6 +33,16 @@ $ peter --api <YOUR_CORRECT_API_KEY>
     $ peter "find . -name "node_modules" -type d -prune -exec rm -rf '{}' +"
     ```
 
+!!! tip
+    Been usin' me since the Google days? Your old key's deader than my diet. Upgrade me, then get a free key from [OpenRouter](https://openrouter.ai/keys):
+    ``` bash
+    $ pip install --upgrade peter-explains
+    $ peter --api <YOUR_API_KEY>
+    ```
+
+!!! tip
+    Too fancy for my free models? Set `PETER_MODEL` to [pick your own](usage.md).
+
 !!! warning
     ### Retep is gonna ruin your day if you try to use it without the API KEY
    

@@ -52,6 +52,15 @@ $ peter --api <YOUR_API_KEY>
     $ pip install .
     ```
 
+### Upgrading (For Those Who Were Already Here)
+
+Version 0.0.15 ditched Google for OpenRouter, so your old Google key ain't gonna work no more. Upgrade me, then get a free key from [here](https://openrouter.ai/keys) and save it:
+
+```bash
+$ pip install --upgrade peter-explains
+$ peter --api <YOUR_API_KEY>
+```
+
 ### Test It Out (See If It Actually Works)
 
 Now for the moment of truth. Type the following into your terminal:
