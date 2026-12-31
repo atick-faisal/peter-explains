@@ -997,7 +997,7 @@
 <h3 id="how-the-heck-does-this-work"><strong>How the Heck Does This Work?</strong></h3>
 <ol>
 <li><strong>You type somethin' like:</strong> <code>peter ls</code> or <code>peter "grep hello world.txt"</code></li>
-<li><strong>I whip out my trusty Gemini AI translator:</strong> This thing's smarter than Stewie after a bowl of spinach, and it'll turn that boring command into a hilarious hot mess of an explanation.</li>
+<li><strong>I whip out my trusty AI translator from OpenRouter:</strong> This thing's smarter than Stewie after a bowl of spinach, and it'll turn that boring command into a hilarious hot mess of an explanation.</li>
 <li><strong>You laugh (or groan), but hey, at least you learn somethin':</strong> Maybe you'll actually remember what those commands do instead of just blindly copying stuff from the internet like a parrot.</li>
 </ol>
 <h3 id="gettin-started-for-dummies-like-me"><strong>Gettin' Started (For Dummies Like Me)</strong> <img src="assets/apikey.png" alt="Whatever" width="250" align="right"></h3>
@@ -1006,7 +1006,7 @@
 <li><strong>Use pip to install this amazingness:</strong>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>peter-explains
 </span></code></pre></div></li>
-<li><strong>Set the API Key:</strong> Get one o those for free from <a href="https://aistudio.google.com/app/">here</a>. The run:
+<li><strong>Set the API Key:</strong> Get one o those for free from <a href="https://openrouter.ai/keys">here</a>. Then run:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>peter<span class="w"> </span>--api<span class="w"> </span>&lt;YOUR_API_KEY&gt;
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>$<span class="w"> </span>peter<span class="w"> </span>--api<span class="w"> </span>&lt;YOUR_CORRECT_API_KEY&gt;
 </span></code></pre></div></li>
@@ -1022,9 +1022,9 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <h3 id="retep-is-gonna-ruin-your-day-if-you-try-to-use-it-without-the-api-key">Retep is gonna ruin your day if you try to use it without the API KEY</h3>
-<div class="language-text highlight"><pre><span></span><code>Don't worry. Meg's here to help. You need a FREE Google Gemini API KEY.
+<div class="language-text highlight"><pre><span></span><code>Don't worry. Meg's here to help. You need a FREE OpenRouter API KEY. Starts with `sk-or-v1-`.
 
-- Get yours from here: [https://aistudio.google.com/app/](https://aistudio.google.com/app/)
+- Get yours from here: [https://openrouter.ai/keys](https://openrouter.ai/keys)
 - Save the `API KEY` to your Environment by running the following:
 
   $ peter --api &lt;YOUR_API_KEY&gt;
@@ -1051,21 +1051,19 @@ Need more?</p>
 <p>Hey Meg, turns out even <em>I</em> can't make this thing perfect on my own. If you're the type who knows their way around Python and AI, feel free to poke around the code and make it even funnier (or, dare I say, <em>educational</em>).</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/atick-faisal/peter-explains
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>peter-explains
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>$<span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras<span class="w"> </span>--dev
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Make sure you test your crap before making a PR. I ain't got time for yo buggy code.
-You're gonna need the API key in your exvironment to run the tests.
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">GOOGLE_API_KEY</span><span class="o">=</span>&lt;YOUR_API_KEY&gt;
+Run the tests like this (no API key needed, OpenRouter is faked):
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
 </span></code></pre></div>
-Run the tests like this:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>pytest
+Wanna poke the real OpenRouter? That one needs a key and eats your quota:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span><span class="nv">OPENROUTER_API_KEY</span><span class="o">=</span>&lt;YOUR_API_KEY&gt;<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>live
 </span></code></pre></div>
 Don't forget to check your linting before pushing:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pylint<span class="w"> </span><span class="k">$(</span>git<span class="w"> </span>ls-files<span class="w"> </span><span class="s1">'*.py'</span><span class="k">)</span><span class="w"> </span>--rcfile<span class="w"> </span>.pylintrc
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>uv<span class="w"> </span>tool<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check
 </span></code></pre></div></p>
 </div>
 <h3 id="disclaimer"><strong>Disclaimer</strong> <img src="assets/meg.png" alt="Whatever" width="150" height="150" align="left"></h3>
